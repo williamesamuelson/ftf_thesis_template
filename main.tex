@@ -1,0 +1,120 @@
+\documentclass[12pt, twoside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[a4paper,width=150mm,top=25mm,bottom=25mm,bindingoffset=6mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{braket}
+\usepackage{esdiff}
+\usepackage{moresize}
+\usepackage{subdepth}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{empheq}
+\usepackage{multirow}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage[backend=biber, sorting=none, style=phys]{biblatex}
+\usepackage[capitalize]{cleveref}
+
+\newcommand{\changefont}{%
+    \fontsize{10}{11}\selectfont
+}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+%\fancyhead[LE,RO]{\changefont \slshape \rightmark} %section
+\fancyhead[RE,LO]{\changefont \slshape \leftmark} %chapter
+
+%\titleformat{\chapter}[<shape>]
+% {<format>}
+% {<label>}
+% {<sep>}
+% {<before-code>}
+% [<after-code>]
+
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+% Chapter format
+\titleformat{\chapter}[display]
+{\scshape\Huge}
+{\filleft \HUGE\thechapter}
+{0.5ex}
+{\filright}
+[\vspace{1ex}
+\titlerule]
+% Section format
+\titleformat{\section}[hang]
+{\scshape\large}
+{\thesection}
+{2ex}
+{\filright}
+[\vspace{1ex}]
+% Subsection format
+\titleformat{\subsection}[hang]
+{\scshape\normalsize}
+{\thesubsection}
+{2ex}
+{\filright}
+[\vspace{0.5ex}]
+
+\crefdefaultlabelformat{#2#1#3}
+
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+
+%\pagestyle{fancy}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue}
+\DeclareMathOperator{\tr}{Tr}
+\addbibresource{ref.bib}
+\AtEveryBibitem{\clearlist{language}}
+\graphicspath{ {images/} }
+
+\linespread{1.2}
+
+\begin{document}
+\input{chapters/title}
+\pagenumbering{roman}
+\chapter*{Abstract}
+\input{chapters/abstract}
+\chapter*{Populärvetenskaplig sammanfattning}
+\input{chapters/pop}
+{
+    \hypersetup{linkcolor=black}
+    \tableofcontents
+}
+
+
+\chapter{Introduction}
+\pagenumbering{arabic}
+\input{chapters/introduction}
+
+\chapter{Background}\label{ch:bg}
+\input{chapters/background}
+
+\chapter{The model}\label{ch:model}
+\input{chapters/model}
+
+\chapter{Methodology}\label{ch:method}
+\input{chapters/method}
+
+\chapter{Results}\label{ch:res}
+\input{chapters/results}
+
+\chapter{Conclusion}\label{ch:con}
+\input{chapters/conclusion}
+\newpage
+\printbibliography[heading=bibintoc]
+\appendix
+\chapter{Appendix}
+\input{chapters/appendix}
+\end{document}
